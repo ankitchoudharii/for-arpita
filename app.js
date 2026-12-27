@@ -1,6 +1,6 @@
 // ============ CONFIG ============
-// Her birthday: January 10. Next occurrence after today.
-const TARGET_DATE = new Date("2027-01-10T00:00:00").getTime();
+// Her 12th board exams start 8 February 2027
+const TARGET_DATE = new Date("2027-02-08T00:00:00").getTime();
 
 // Image filenames to look for in the images/ folder. Add your photos here.
 const GALLERY_IMAGES = [
@@ -10,16 +10,14 @@ const GALLERY_IMAGES = [
 ];
 
 const reasons = [
-  "You love your sona — sleep is sacred and I respect that.",
-  "Maroon is your colour — bold, deep, unforgettable.",
-  "Pink suits you, but black suits you best.",
-  "White makes you look dull — you said it yourself, and I agree.",
+  "When you're possessive about me — it's cute. Don't stop.",
+  "My favourite thing is just talking to you.",
+  "You told me your favourite things — maroon, pink, black, sona. I remember all of it.",
+  "You're completely yourself. No filter. I like that.",
   "You love eating — a lot. That's one of my favourite things about you.",
-  "You're honest about what you like and don't like.",
-  "You told me your favourites on January 10. I remember.",
-  "The way you are — completely yourself, no filter.",
-  "You make me want to remember every little thing.",
-  "Just… everything about you, Arpita.",
+  "You call me cutu. I call you januu. I like that too.",
+  "You're gonna ace your boards. I know it.",
+  "Just… everything about you, januu.",
 ];
 
 // ============ COUNTDOWN ============
@@ -39,10 +37,10 @@ function updateCountdown() {
 
   const note = document.getElementById("countdown-note");
   if (diff <= 0) {
-    note.textContent = "Happy birthday, Arpita. 🎂";
+    note.textContent = "Exams are here, januu. You'll do great. ❤️";
     note.style.color = "var(--maroon)";
   } else if (days > 0) {
-    note.textContent = "January 10 — counting down.";
+    note.textContent = "Boards start Feb 8. You've got this.";
   } else {
     note.textContent = "Almost there…";
   }
@@ -165,7 +163,7 @@ musicBtn.addEventListener("click", () => {
     music.play();
     musicBtn.classList.add("playing");
     musicBtn.textContent = "♫";
-    musicHint.textContent = "Music playing 🎵";
+    musicHint.textContent = "Sharmeeli playing 🎵";
     setTimeout(() => { musicHint.classList.add("hidden"); }, 2000);
   } else {
     music.pause();
@@ -230,7 +228,7 @@ function triggerConfetti() {
 }
 
 // ============ FLOATING MOONS (for sona / sleep) ============
-const moonsBg = document.getElementById("hearts-bg");
+const moonsBg = document.getElementById("moons-bg");
 
 function spawnMoon() {
   const moon = document.createElement("div");
