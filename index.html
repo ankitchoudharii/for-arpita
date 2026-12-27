@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Arpita 💖</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <audio id="bg-music" loop>
+    <source src="audio/bg.mp3" type="audio/mpeg" />
+  </audio>
+
+  <button id="music-toggle" class="music-toggle" aria-label="Play music">♪</button>
+
+  <div class="container">
+    <header>
+      <h1>Hey Arpita 🌸</h1>
+      <p class="subtitle">A little corner of the internet, just for you</p>
+    </header>
+
+    <main>
+      <section class="card blush-card">
+        <h2>Do you blush easily?</h2>
+        <p>Because I do — every time I think of you.</p>
+        <button id="blush-btn" class="btn primary">Make me blush 😊</button>
+        <div id="blush-msg" class="hidden">
+          <p>There. Now we're both blushing. ✨</p>
+        </div>
+      </section>
+
+      <section class="card love-notes">
+        <h2>Open this when…</h2>
+        <div class="notes-grid">
+          <div class="note" data-msg="You are my favorite person in the whole world, Arpita.">When you miss me</div>
+          <div class="note" data-msg="Take a deep breath. You've got this, and I'm always rooting for you.">When you need a hug</div>
+          <div class="note" data-msg="You make ordinary days feel magical just by being in them.">When you want to smile</div>
+          <div class="note" data-msg="I love how your eyes light up when you talk about things you care about.">Just because</div>
+        </div>
+        <div id="note-reveal" class="reveal hidden"></div>
+      </section>
+
+      <section class="card reasons">
+        <h2>Things I love about you</h2>
+        <button id="reveal-btn" class="btn">Show me one ❤️</button>
+        <div id="reason-display" class="reason-text"></div>
+      </section>
+
+      <section class="card message-box">
+        <h2>Say something back</h2>
+        <textarea id="user-message" placeholder="Your message stays here, just between us…"></textarea>
+        <button id="save-msg" class="btn">Save 💌</button>
+        <div id="msg-saved" class="hidden">Saved. I'll always keep it. ✨</div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Made with ❤️ for Arpita</p>
+    </footer>
+  </div>
+
+  <div id="confetti"></div>
+  <script src="app.js"></script>
+</body>
+</html>
