@@ -32,8 +32,7 @@ body {
   overflow-x: hidden;
 }
 
-/* Floating moons background */
-#hearts-bg {
+#moons-bg {
   position: fixed;
   top: 0;
   left: 0;
@@ -53,23 +52,12 @@ body {
 }
 
 @keyframes floatUp {
-  0% {
-    transform: translateY(100vh) rotate(0deg);
-    opacity: 0;
-  }
-  10% {
-    opacity: 0.7;
-  }
-  90% {
-    opacity: 0.7;
-  }
-  100% {
-    transform: translateY(-120px) rotate(30deg);
-    opacity: 0;
-  }
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.7; }
+  90% { opacity: 0.7; }
+  100% { transform: translateY(-120px) rotate(30deg); opacity: 0; }
 }
 
-/* Music player */
 .music-player {
   position: fixed;
   top: 16px;
@@ -97,9 +85,7 @@ body {
   z-index: 101;
 }
 
-.music-btn:active {
-  transform: scale(0.92);
-}
+.music-btn:active { transform: scale(0.92); }
 
 .music-btn.playing {
   background: var(--maroon);
@@ -120,7 +106,6 @@ body {
   user-select: none;
 }
 
-/* App container */
 .app {
   position: relative;
   z-index: 10;
@@ -165,7 +150,6 @@ body {
   font-weight: 300;
 }
 
-/* Cards */
 .card {
   background: var(--glass);
   backdrop-filter: blur(16px);
@@ -187,7 +171,6 @@ body {
   gap: 8px;
 }
 
-/* Countdown */
 .countdown {
   display: flex;
   justify-content: center;
@@ -222,7 +205,6 @@ body {
   font-style: italic;
 }
 
-/* Love letter */
 .letter-card {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(255, 218, 193, 0.4));
   position: relative;
@@ -247,7 +229,6 @@ body {
   font-weight: 700;
 }
 
-/* Things I love */
 .reveal-wrapper {
   min-height: 100px;
   display: flex;
@@ -270,7 +251,6 @@ body {
   max-width: 90%;
 }
 
-/* Buttons */
 .btn {
   width: 100%;
   padding: 14px;
@@ -283,9 +263,7 @@ body {
   font-family: inherit;
 }
 
-.btn:active {
-  transform: scale(0.96);
-}
+.btn:active { transform: scale(0.96); }
 
 .primary {
   background: var(--maroon);
@@ -297,7 +275,6 @@ body {
   box-shadow: 0 6px 18px rgba(128, 0, 32, 0.5);
 }
 
-/* Envelopes */
 .envelopes {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -314,10 +291,7 @@ body {
   transition: transform 0.2s;
 }
 
-.envelope:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow);
-}
+.envelope:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
 
 .envelope-front {
   padding: 16px 12px;
@@ -331,10 +305,8 @@ body {
 
 .envelope-back {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
   background: #fff;
   padding: 20px;
   display: flex;
@@ -346,9 +318,7 @@ body {
   transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.envelope.open .envelope-back {
-  transform: translateY(0);
-}
+.envelope.open .envelope-back { transform: translateY(0); }
 
 .envelope-msg {
   font-family: "Instrument Serif", serif;
@@ -359,14 +329,10 @@ body {
 }
 
 .close-btn {
-  width: auto;
-  padding: 8px 16px;
-  font-size: 0.85rem;
-  background: var(--maroon);
-  color: #fff;
+  width: auto; padding: 8px 16px; font-size: 0.85rem;
+  background: var(--maroon); color: #fff;
 }
 
-/* Photo gallery */
 .gallery-hint {
   color: var(--slate);
   font-size: 0.8rem;
@@ -385,41 +351,27 @@ body {
   overflow: hidden;
   background: var(--pink-light);
   cursor: pointer;
-  position: relative;
   transition: transform 0.2s;
 }
 
-.gallery-item:hover {
-  transform: scale(1.03);
-}
+.gallery-item:hover { transform: scale(1.03); }
 
 .gallery-item img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  opacity: 0.85;
-  transition: opacity 0.3s;
+  width: 100%; height: 100%; object-fit: cover;
+  display: block; opacity: 0.85; transition: opacity 0.3s;
 }
 
-.gallery-item:hover img {
-  opacity: 1;
-}
+.gallery-item:hover img { opacity: 1; }
 
 .gallery-empty {
   grid-column: 1 / -1;
-  text-align: center;
-  color: var(--slate);
-  font-size: 0.9rem;
-  padding: 30px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.4);
+  text-align: center; color: var(--slate);
+  font-size: 0.9rem; padding: 30px;
+  border-radius: 16px; background: rgba(255, 255, 255, 0.4);
 }
 
-/* Message box */
 #user-message {
-  width: 100%;
-  height: 110px;
+  width: 100%; height: 110px;
   border-radius: 16px;
   border: 1px solid rgba(255, 255, 255, 0.6);
   padding: 14px;
@@ -431,9 +383,7 @@ body {
   background: rgba(255, 255, 255, 0.7);
 }
 
-#user-message:focus {
-  outline: 2px solid var(--maroon);
-}
+#user-message:focus { outline: 2px solid var(--maroon); }
 
 #msg-saved {
   color: var(--maroon);
@@ -443,15 +393,9 @@ body {
   margin-top: 6px;
 }
 
-.hidden {
-  display: none !important;
-}
+.hidden { display: none !important; }
+.success-msg { animation: fadeIn 0.4s ease-out; }
 
-.success-msg {
-  animation: fadeIn 0.4s ease-out;
-}
-
-/* Footer */
 .app-footer {
   text-align: center;
   color: var(--slate);
@@ -460,18 +404,12 @@ body {
   font-weight: 300;
 }
 
-/* Confetti canvas */
 #confetti {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
-  z-index: 50;
+  position: fixed; top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  pointer-events: none; z-index: 50;
 }
 
-/* Animations */
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: translateY(0); }
@@ -487,24 +425,15 @@ body {
   to { opacity: 1; }
 }
 
-.slideIn {
-  animation: slideIn 0.4s ease-out both;
-}
+.slideIn { animation: slideIn 0.4s ease-out both; }
 
 @keyframes slideIn {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Mobile tweaks */
 @media (max-width: 480px) {
-  .envelopes {
-    grid-template-columns: 1fr;
-  }
-  .gallery {
-    grid-template-columns: 1fr;
-  }
-  .app-header h1 {
-    font-size: 1.7rem;
-  }
+  .envelopes { grid-template-columns: 1fr; }
+  .gallery { grid-template-columns: 1fr; }
+  .app-header h1 { font-size: 1.7rem; }
 }

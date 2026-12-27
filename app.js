@@ -10,14 +10,14 @@ const GALLERY_IMAGES = [
 ];
 
 const reasons = [
-  "When you're possessive about me — it's cute. Don't stop.",
-  "My favourite thing is just talking to you.",
-  "You told me your favourite things — maroon, pink, black, sona. I remember all of it.",
-  "You're completely yourself. No filter. I like that.",
-  "You love eating — a lot. That's one of my favourite things about you.",
-  "You call me cutu. I call you januu. I like that too.",
-  "You're gonna ace your boards. I know it.",
-  "Just… everything about you, januu.",
+  "Jab tum mere baare mein possessive hoti ho. Cute lagta hai.",
+  "Bas tumse baat karna. Sabse best hai ye.",
+  "Tumne mujhe bataya tha maroon, pink, black pasand hai. Main yaad rakhta hoon.",
+  "Tum ho jaise ho, waise hi pasand ho.",
+  "Bhot khaati ho tum. Ye bhi pasand hai mujhe.",
+  "Tum mujhe cutu bulaati ho. Main tumhein januu. Pasand hai ye.",
+  "Boards mein pass ho jaogi. Promise.",
+  "Bas… tum ho jaise ho, waise hi.",
 ];
 
 // ============ COUNTDOWN ============
@@ -37,12 +37,12 @@ function updateCountdown() {
 
   const note = document.getElementById("countdown-note");
   if (diff <= 0) {
-    note.textContent = "Exams are here, januu. You'll do great. ❤️";
+    note.textContent = "Boards aa gaye. Tu kar legi, januu. ❤️";
     note.style.color = "var(--maroon)";
   } else if (days > 0) {
-    note.textContent = "Boards start Feb 8. You've got this.";
+    note.textContent = "Feb 8 se shuru. Tension mat lena.";
   } else {
-    note.textContent = "Almost there…";
+    note.textContent = "Abhi shuru ho rahe hain…";
   }
 }
 setInterval(updateCountdown, 1000);
@@ -57,8 +57,8 @@ revealBtn.addEventListener("click", () => {
   const remaining = reasons.filter((_, i) => !shown.has(i));
   if (remaining.length === 0) {
     shown.clear();
-    reasonDisplay.textContent = "I could go on forever, but I'll stop here for now. ❤️";
-    revealBtn.textContent = "Start over ↻";
+    reasonDisplay.textContent = "Bas itna hi. Tum ho jaise ho, waise hi pasand ho. ❤️";
+    revealBtn.textContent = "Shuru se ↻";
     triggerConfetti();
     return;
   }
@@ -116,7 +116,7 @@ GALLERY_IMAGES.forEach(src => {
 function showEmptyGallery() {
   gallery.innerHTML = `
     <div class="gallery-empty">
-      Add your photos to the <code>images/</code> folder and list them in app.js (GALLERY_IMAGES).
+      Apni photos images/ folder mein daalo aur app.js mein GALLERY_IMAGES mein add karo.
     </div>
   `;
 }
@@ -154,7 +154,7 @@ let audioStarted = false;
 musicBtn.addEventListener("click", () => {
   if (!audioStarted) {
     music.play().catch(() => {
-      musicHint.textContent = "Tap again to play 🎵";
+      musicHint.textContent = "Phir se dabaiye 🎵";
     });
     audioStarted = true;
   }
@@ -163,14 +163,14 @@ musicBtn.addEventListener("click", () => {
     music.play();
     musicBtn.classList.add("playing");
     musicBtn.textContent = "♫";
-    musicHint.textContent = "Sharmeeli playing 🎵";
+    musicHint.textContent = "Sharmeeli chal rahi hai 🎵";
     setTimeout(() => { musicHint.classList.add("hidden"); }, 2000);
   } else {
     music.pause();
     musicBtn.classList.remove("playing");
     musicBtn.textContent = "♪";
     musicHint.classList.remove("hidden");
-    musicHint.textContent = "Paused 🎵";
+    musicHint.textContent = "Pause hai 🎵";
   }
 });
 
