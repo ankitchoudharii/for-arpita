@@ -1,21 +1,40 @@
-// ── sharmeeli ──
+// ── sharmeeli (auto-play, with fallback) ──
 const song = document.getElementById("song");
 const playBtn = document.getElementById("play");
 let playing = false;
 
-playBtn.addEventListener("click", () => {
+function setPlaying(state) {
+  playing = state;
+  playBtn.classList.toggle("on", state);
+  playBtn.querySelector(".play-icon").textContent = state ? "❚❚" : "▶";
+}
+
+function startSong() {
+  song.play().then(() => setPlaying(true)).catch(() => {
+    // blocked by browser — will retry on first interaction
+  });
+}
+
+playBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
   if (!playing) {
-    song.play().catch(() => {});
-    playBtn.classList.add("on");
-    playBtn.querySelector(".play-icon").textContent = "❚❚";
-    playing = true;
+    startSong();
   } else {
     song.pause();
-    playBtn.classList.remove("on");
-    playBtn.querySelector(".play-icon").textContent = "▶";
-    playing = false;
+    setPlaying(false);
   }
 });
+
+// try to auto-play the moment the site opens
+startSong();
+
+// most phones block sound until the user touches the screen —
+// so the first tap anywhere starts it (except the button itself)
+function unlock() {
+  if (!playing) startSong();
+}
+document.addEventListener("touchstart", unlock, { passive: true });
+document.addEventListener("click", unlock);
 
 // ── "since you followed back" counter ──
 // 20 dec 2026, 9:55 pm
@@ -69,7 +88,6 @@ const polaroids = document.querySelectorAll(".polaroid");
 const polIO = new IntersectionObserver((entries) => {
   entries.forEach((e, i) => {
     if (e.isIntersecting) {
-      // small stagger so they don't all pop at once
       setTimeout(() => e.target.classList.add("developed"), i * 140);
       polIO.unobserve(e.target);
     }
