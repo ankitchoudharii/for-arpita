@@ -1,245 +1,110 @@
-// ============ CONFIG ============
-// Her 12th board exams start 8 February 2027
-const TARGET_DATE = new Date("2027-02-08T00:00:00").getTime();
-
-// Image filenames to look for in the images/ folder. Add your photos here.
-const GALLERY_IMAGES = [
-  "images/photo1.jpg",
-  "images/photo2.jpg",
-  "images/photo3.jpg",
-];
-
-const reasons = [
-  "Jab tum mere baare mein possessive hoti ho. Cute lagta hai.",
-  "Bas tumse baat karna. Sabse best hai ye.",
-  "Tumne mujhe bataya tha maroon, pink, black pasand hai. Main yaad rakhta hoon.",
-  "Tum ho jaise ho, waise hi pasand ho.",
-  "Bhot khaati ho tum. Ye bhi pasand hai mujhe.",
-  "Tum mujhe cutu bulaati ho. Main tumhein januu. Pasand hai ye.",
-  "Boards mein pass ho jaogi. Promise.",
-  "Bas… tum ho jaise ho, waise hi.",
-];
-
-// ============ COUNTDOWN ============
-function updateCountdown() {
-  const now = Date.now();
-  const diff = TARGET_DATE - now;
-
-  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-  const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-  const secs = Math.floor((diff % (1000 * 60)) / 1000);
-
-  document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
-  document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
-  document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
-  document.getElementById("cd-secs").textContent = String(secs).padStart(2, "0");
-
-  const note = document.getElementById("countdown-note");
-  if (diff <= 0) {
-    note.textContent = "Boards aa gaye. Tu kar legi, januu. ❤️";
-    note.style.color = "var(--maroon)";
-  } else if (days > 0) {
-    note.textContent = "Feb 8 se shuru. Tension mat lena.";
-  } else {
-    note.textContent = "Abhi shuru ho rahe hain…";
-  }
-}
-setInterval(updateCountdown, 1000);
-updateCountdown();
-
-// ============ THINGS I LOVE ============
-let shown = new Set();
-const revealBtn = document.getElementById("reveal-btn");
-const reasonDisplay = document.getElementById("reason-display");
-
-revealBtn.addEventListener("click", () => {
-  const remaining = reasons.filter((_, i) => !shown.has(i));
-  if (remaining.length === 0) {
-    shown.clear();
-    reasonDisplay.textContent = "Bas itna hi. Tum ho jaise ho, waise hi pasand ho. ❤️";
-    revealBtn.textContent = "Shuru se ↻";
-    triggerConfetti();
-    return;
-  }
-  const idx = Math.floor(Math.random() * remaining.length);
-  const realIdx = reasons.indexOf(remaining[idx]);
-  shown.add(realIdx);
-  reasonDisplay.textContent = remaining[idx];
-  reasonDisplay.classList.remove("slideIn");
-  void reasonDisplay.offsetWidth;
-  reasonDisplay.classList.add("slideIn");
-  triggerConfetti();
-});
-
-// ============ ENVELOPES ============
-const envelopes = document.querySelectorAll(".envelope");
-envelopes.forEach(env => {
-  const front = env.querySelector(".envelope-front");
-  const closeBtn = env.querySelector(".close-btn");
-
-  front.addEventListener("click", () => {
-    envelopes.forEach(e => e.classList.remove("open"));
-    env.classList.add("open");
-  });
-
-  closeBtn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    env.classList.remove("open");
-  });
-});
-
-// ============ PHOTO GALLERY ============
-const gallery = document.getElementById("gallery");
-let loadedCount = 0;
-
-GALLERY_IMAGES.forEach(src => {
-  const img = new Image();
-  img.onload = () => {
-    loadedCount++;
-    const item = document.createElement("div");
-    item.className = "gallery-item";
-    item.innerHTML = `<img src="${src}" alt="Memory" loading="lazy" />`;
-    gallery.appendChild(item);
-    if (loadedCount === GALLERY_IMAGES.length && gallery.children.length === 0) {
-      showEmptyGallery();
-    }
-  };
-  img.onerror = () => {
-    loadedCount++;
-    if (loadedCount === GALLERY_IMAGES.length && gallery.children.length === 0) {
-      showEmptyGallery();
-    }
-  };
-});
-
-function showEmptyGallery() {
-  gallery.innerHTML = `
-    <div class="gallery-empty">
-      Apni photos images/ folder mein daalo aur app.js mein GALLERY_IMAGES mein add karo.
-    </div>
-  `;
-}
-
-// ============ MESSAGE SAVE ============
-const textarea = document.getElementById("user-message");
-const saveBtn = document.getElementById("save-msg");
-const msgSaved = document.getElementById("msg-saved");
-
-const saved = localStorage.getItem("arpita-msg");
-if (saved) {
-  textarea.value = saved;
-  msgSaved.classList.remove("hidden");
-}
-
-textarea.addEventListener("input", () => {
-  msgSaved.classList.add("hidden");
-});
-
-saveBtn.addEventListener("click", () => {
-  const val = textarea.value.trim();
-  if (!val) return;
-  localStorage.setItem("arpita-msg", val);
-  msgSaved.classList.remove("hidden");
-  textarea.blur();
-  triggerConfetti();
-});
-
-// ============ MUSIC PLAYER ============
+// ============ MUSIC ============
 const music = document.getElementById("bg-music");
 const musicBtn = document.getElementById("music-btn");
-const musicHint = document.getElementById("music-hint");
-let audioStarted = false;
+let playing = false;
 
 musicBtn.addEventListener("click", () => {
-  if (!audioStarted) {
-    music.play().catch(() => {
-      musicHint.textContent = "Phir se dabaiye 🎵";
-    });
-    audioStarted = true;
-  }
-
-  if (music.paused) {
-    music.play();
+  if (!playing) {
+    music.play().catch(() => {});
+    musicBtn.textContent = "❚❚ Sharmeeli";
     musicBtn.classList.add("playing");
-    musicBtn.textContent = "♫";
-    musicHint.textContent = "Sharmeeli chal rahi hai 🎵";
-    setTimeout(() => { musicHint.classList.add("hidden"); }, 2000);
+    playing = true;
   } else {
     music.pause();
+    musicBtn.textContent = "♪ Sharmeeli";
     musicBtn.classList.remove("playing");
-    musicBtn.textContent = "♪";
-    musicHint.classList.remove("hidden");
-    musicHint.textContent = "Pause hai 🎵";
+    playing = false;
   }
 });
 
-// ============ CONFETTI ============
-const canvas = document.createElement("canvas");
-document.getElementById("confetti").appendChild(canvas);
+// ============ CHAT ============
+const chat = document.getElementById("chat");
+const typing = document.getElementById("type-in");
+const typingText = document.getElementById("typing-text");
 
-let confettiActive = false;
-
-function triggerConfetti() {
-  if (confettiActive) return;
-  confettiActive = true;
-  const c = canvas;
-  const ctx = c.getContext("2d");
-  let width, height;
-  function resize() {
-    width = c.width = window.innerWidth;
-    height = c.height = window.innerHeight;
-  }
-  resize();
-  window.addEventListener("resize", resize);
-
-  const colors = ["#800020", "#ff9aa2", "#ffe5ec", "#1a1a1a", "#ffdac1"];
-  const pieces = Array.from({ length: 50 }, () => ({
-    x: Math.random() * width,
-    y: Math.random() * height - height,
-    w: 5 + Math.random() * 7,
-    h: 5 + Math.random() * 7,
-    color: colors[Math.floor(Math.random() * colors.length)],
-    vx: (Math.random() - 0.5) * 2,
-    vy: 2 + Math.random() * 3,
-    rot: Math.random() * 360,
-    vrot: (Math.random() - 0.5) * 4,
-  }));
-
-  function draw() {
-    ctx.clearRect(0, 0, width, height);
-    let done = true;
-    pieces.forEach(p => {
-      p.x += p.vx;
-      p.y += p.vy;
-      p.rot += p.vrot;
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate((p.rot * Math.PI) / 180);
-      ctx.fillStyle = p.color;
-      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-      ctx.restore();
-      if (p.y < height + 20) done = false;
-    });
-    if (!done) requestAnimationFrame(draw);
-    else confettiActive = false;
-  }
-  draw();
+const chatLog = localStorage.getItem("januu-chat");
+if (chatLog) {
+  const saved = JSON.parse(chatLog);
+  saved.forEach(m => {
+    const el = document.createElement("div");
+    el.className = "msg " + m.side;
+    el.innerHTML = `<div class="bubble">${escapeHtml(m.text)}</div>`;
+    chat.insertBefore(el, typing);
+  });
 }
 
-// ============ FLOATING MOONS (for sona / sleep) ============
-const moonsBg = document.getElementById("moons-bg");
-
-function spawnMoon() {
-  const moon = document.createElement("div");
-  moon.className = "moon";
-  moon.textContent = ["🌙", "🌚", "🌜", "💤"][Math.floor(Math.random() * 4)];
-  moon.style.left = Math.random() * 100 + "vw";
-  moon.style.fontSize = (1 + Math.random() * 2) + "rem";
-  moon.style.animationDuration = (4 + Math.random() * 4) + "s";
-  moon.style.animationDelay = Math.random() * 3 + "s";
-  moonsBg.appendChild(moon);
-  setTimeout(() => moon.remove(), 7000);
+function escapeHtml(s) {
+  const d = document.createElement("div");
+  d.textContent = s;
+  return d.innerHTML;
 }
 
-setInterval(spawnMoon, 500);
+function addMsg(text, side) {
+  const el = document.createElement("div");
+  el.className = "msg " + side;
+  el.innerHTML = `<div class="bubble">${escapeHtml(text)}</div>`;
+  chat.insertBefore(el, typing);
+  saveChat(text, side);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function saveChat(text, side) {
+  const all = JSON.parse(localStorage.getItem("januu-chat") || "[]");
+  all.push({ text, side });
+  localStorage.setItem("januu-chat", JSON.stringify(all.slice(-100)));
+}
+
+// auto scroll to bottom on load
+setTimeout(() => { chat.scrollTop = chat.scrollHeight; }, 100);
+
+// ============ REPLY ============
+const reply = document.getElementById("reply");
+const send = document.getElementById("send");
+
+const replies = [
+  "😴",
+  "hehe",
+  "🙈",
+  "ok cutu",
+  "❤️",
+  "tu bhi",
+  "sona jaana hai abhi",
+  "hmm",
+];
+
+function sendReply() {
+  const val = reply.value.trim();
+  if (!val) return;
+  addMsg(val, "right");
+  reply.value = "";
+
+  // januu types back
+  setTimeout(() => {
+    const r = replies[Math.floor(Math.random() * replies.length)];
+    typeThenSend(r);
+  }, 900);
+}
+
+send.addEventListener("click", sendReply);
+reply.addEventListener("keydown", e => {
+  if (e.key === "Enter") sendReply();
+});
+
+function typeThenSend(text) {
+  typing.classList.add("on");
+  typingText.textContent = "";
+  chat.scrollTop = chat.scrollHeight;
+
+  let i = 0;
+  const iv = setInterval(() => {
+    typingText.textContent = text.slice(0, ++i);
+    chat.scrollTop = chat.scrollHeight;
+    if (i >= text.length) {
+      clearInterval(iv);
+      setTimeout(() => {
+        typing.classList.remove("on");
+        addMsg(text, "left");
+      }, 500);
+    }
+  }, 65);
+}
