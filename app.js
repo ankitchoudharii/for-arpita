@@ -47,3 +47,22 @@ const io = new IntersectionObserver((entries) => {
 }, { threshold: 0.22 });
 
 inner.forEach(el => io.observe(el));
+
+// ── photo gallery ──
+// Add your photo filenames here once you extract them from the zip
+const PHOTOS = [
+  // "images/photo1.jpg",
+  // "images/photo2.jpg",
+];
+
+const gallery = document.getElementById("gallery");
+
+if (PHOTOS.length > 0 && gallery) {
+  gallery.innerHTML = "";
+  PHOTOS.forEach(src => {
+    const card = document.createElement("div");
+    card.className = "photo-card";
+    card.innerHTML = `<img src="${src}" alt="memory" loading="lazy" />`;
+    gallery.appendChild(card);
+  });
+}
