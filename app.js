@@ -1,4 +1,4 @@
-// ── Sharmeeli ──
+// ── sharmeeli ──
 const song = document.getElementById("song");
 const playBtn = document.getElementById("play");
 let playing = false;
@@ -17,54 +17,63 @@ playBtn.addEventListener("click", () => {
   }
 });
 
-// ── countdown to 8 feb ──
+// ── "since you followed back" counter ──
+// 20 dec 2026, 9:55 pm
+const SINCE = new Date("2026-12-20T21:55:00").getTime();
+
+const daysEl = document.getElementById("hero-days");
+if (daysEl) {
+  const days = Math.max(1, Math.floor((Date.now() - SINCE) / 86400000));
+  daysEl.textContent = `day ${days} of talking to you ♡`;
+}
+
+// ── countdown to boards (8 feb 2027) ──
 const TARGET = new Date("2027-02-08T00:00:00").getTime();
 
 function tick() {
   const diff = TARGET - Date.now();
   const d = document.getElementById("cd-days");
-  const h = document.getElementById("cd-hours");
-  const m = document.getElementById("cd-mins");
   if (!d) return;
-  if (diff <= 0) { d.textContent = "0"; h.textContent = "0"; m.textContent = "0"; return; }
+  if (diff <= 0) {
+    d.textContent = "0";
+    document.getElementById("cd-hours").textContent = "0";
+    document.getElementById("cd-mins").textContent = "0";
+    return;
+  }
   d.textContent = Math.floor(diff / 86400000);
-  h.textContent = Math.floor((diff % 86400000) / 3600000);
-  m.textContent = Math.floor((diff % 3600000) / 60000);
+  document.getElementById("cd-hours").textContent =
+    Math.floor((diff % 86400000) / 3600000);
+  document.getElementById("cd-mins").textContent =
+    Math.floor((diff % 3600000) / 60000);
 }
 tick();
 setInterval(tick, 30000);
 
-// ── scroll reveal ──
-const inner = document.querySelectorAll(".chapter-inner");
+// ── cards fade in on scroll ──
+const cards = document.querySelectorAll(".card");
 
-const io = new IntersectionObserver((entries) => {
+const cardIO = new IntersectionObserver((entries) => {
   entries.forEach(e => {
     if (e.isIntersecting) {
       e.target.classList.add("in");
-      io.unobserve(e.target);
+      cardIO.unobserve(e.target);
     }
   });
-}, { threshold: 0.22 });
+}, { threshold: 0.18 });
 
-inner.forEach(el => io.observe(el));
+cards.forEach(c => cardIO.observe(c));
 
-// ── photo gallery ──
-const PHOTOS = [
-  "images/IMG_20261225_235635_683.jpg",
-  "images/IMG_20261225_235635_684_2.jpg",
-  "images/IMG_20261225_235635_685_1.jpg",
-  "images/IMG_20261225_235636_017_3.jpg",
-  "images/IMG_20261226_000335_281.jpg",
-];
+// ── polaroids "develop" as they come into view ──
+const polaroids = document.querySelectorAll(".polaroid");
 
-const gallery = document.getElementById("gallery");
-
-if (PHOTOS.length > 0 && gallery) {
-  gallery.innerHTML = "";
-  PHOTOS.forEach(src => {
-    const card = document.createElement("div");
-    card.className = "photo-card";
-    card.innerHTML = `<img src="${src}" alt="memory" loading="lazy" />`;
-    gallery.appendChild(card);
+const polIO = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      // small stagger so they don't all pop at once
+      setTimeout(() => e.target.classList.add("developed"), i * 140);
+      polIO.unobserve(e.target);
+    }
   });
-}
+}, { threshold: 0.25 });
+
+polaroids.forEach(p => polIO.observe(p));
