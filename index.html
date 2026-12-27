@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Background: floating hearts -->
+  <!-- Background: floating moons + soft gradient -->
   <div id="hearts-bg"></div>
 
   <!-- Music player -->
@@ -25,21 +25,21 @@
   <div class="app">
     <!-- Header -->
     <header class="app-header">
-      <div class="badge">Made with ❤️</div>
+      <div class="badge">For Arpita</div>
       <h1>Hey Arpita 🌸</h1>
-      <p class="subtitle">A little corner of the internet, just for you</p>
+      <p class="subtitle">Maroon, pink, black — and lots of sona.</p>
     </header>
 
-    <!-- Countdown -->
+    <!-- Countdown to her birthday -->
     <section class="card glass">
-      <h2 class="section-title">⏳ Until I see you again</h2>
+      <h2 class="section-title">🎂 Until your birthday</h2>
       <div class="countdown" id="countdown">
         <div class="cd-unit"><span class="cd-value" id="cd-days">00</span><span class="cd-label">Days</span></div>
         <div class="cd-unit"><span class="cd-value" id="cd-hours">00</span><span class="cd-label">Hours</span></div>
         <div class="cd-unit"><span class="cd-value" id="cd-mins">00</span><span class="cd-label">Mins</span></div>
         <div class="cd-unit"><span class="cd-value" id="cd-secs">00</span><span class="cd-label">Secs</span></div>
       </div>
-      <p class="countdown-note" id="countdown-note"></p>
+      <p class="countdown-note" id="countdown-note">Jan 10 — can't wait.</p>
     </section>
 
     <!-- Love letter -->
@@ -47,8 +47,9 @@
       <h2 class="section-title">💌 A letter for you</h2>
       <div class="letter">
         <p>Dear Arpita,</p>
-        <p>I don't say this enough, but you make my world brighter just by being in it. Every laugh, every quiet moment, every time your eyes light up when you talk about something you love — I notice all of it, and I cherish all of it.</p>
-        <p>You're kind, you're beautiful inside and out, and you deserve every bit of happiness in the world. I'm so glad I have you.</p>
+        <p>The first time I messaged you was 20 December, 9:55 PM. I remember asking about your favourite things, and you told me everything — maroon (the colour of blood), pink, how black suits you best, and how white makes you look dull. You said you love eating — a lot. And most of all, you said you love <em>sona</em> — sleep.</p>
+        <p>I remember it all. I like how you are — honest, sleepy, and completely yourself.</p>
+        <p>Your birthday is January 10. I'm counting down.</p>
         <p class="letter-sign">With all my love,<br><strong>❤️</strong></p>
       </div>
     </section>
@@ -73,10 +74,10 @@
             <button class="btn close-btn">Close ✉️</button>
           </div>
         </div>
-        <div class="envelope" data-msg="Take a deep breath. You've got this, and I'm always rooting for you. 🤗">
-          <div class="envelope-front">When you need a hug</div>
+        <div class="envelope" data-msg="Go take your sona. You deserve all the sleep in the world. 😴">
+          <div class="envelope-front">When you're sleepy</div>
           <div class="envelope-back hidden">
-            <p class="envelope-msg">Take a deep breath. You've got this, and I'm always rooting for you. 🤗</p>
+            <p class="envelope-msg">Go take your sona. You deserve all the sleep in the world. 😴</p>
             <button class="btn close-btn">Close ✉️</button>
           </div>
         </div>
@@ -87,10 +88,10 @@
             <button class="btn close-btn">Close ✉️</button>
           </div>
         </div>
-        <div class="envelope" data-msg="I love how your eyes light up when you talk about things you care about. 👀">
+        <div class="envelope" data-msg="I love how you are — maroon, pink, black, and completely you. 🖤">
           <div class="envelope-front">Just because</div>
           <div class="envelope-back hidden">
-            <p class="envelope-msg">I love how your eyes light up when you talk about things you care about. 👀</p>
+            <p class="envelope-msg">I love how you are — maroon, pink, black, and completely you. 🖤</p>
             <button class="btn close-btn">Close ✉️</button>
           </div>
         </div>
@@ -101,9 +102,7 @@
     <section class="card glass">
       <h2 class="section-title">📸 Our memories</h2>
       <p class="gallery-hint">Add your photos in the <code>images/</code> folder and they'll appear here.</p>
-      <div class="gallery" id="gallery">
-        <!-- photos injected by JS from images/ folder -->
-      </div>
+      <div class="gallery" id="gallery"></div>
     </section>
 
     <!-- Message from her -->

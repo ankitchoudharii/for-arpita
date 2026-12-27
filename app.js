@@ -1,6 +1,6 @@
 // ============ CONFIG ============
-// Change this to your target date (e.g. when you met, next date, anniversary)
-const TARGET_DATE = new Date("2027-02-14T00:00:00").getTime();
+// Her birthday: January 10. Next occurrence after today.
+const TARGET_DATE = new Date("2027-01-10T00:00:00").getTime();
 
 // Image filenames to look for in the images/ folder. Add your photos here.
 const GALLERY_IMAGES = [
@@ -10,16 +10,16 @@ const GALLERY_IMAGES = [
 ];
 
 const reasons = [
-  "Your laugh — it could brighten up my worst day.",
-  "How kind you are to everyone around you.",
-  "The way you get excited about the little things.",
-  "You make me want to be a better person.",
-  "Your smile is honestly my favorite view.",
-  "How you always know exactly what to say.",
-  "You're beautiful inside and out, Arpita.",
-  "The way we can talk about anything and everything.",
-  "You make ordinary moments feel special.",
-  "Just… everything about you.",
+  "You love your sona — sleep is sacred and I respect that.",
+  "Maroon is your colour — bold, deep, unforgettable.",
+  "Pink suits you, but black suits you best.",
+  "White makes you look dull — you said it yourself, and I agree.",
+  "You love eating — a lot. That's one of my favourite things about you.",
+  "You're honest about what you like and don't like.",
+  "You told me your favourites on January 10. I remember.",
+  "The way you are — completely yourself, no filter.",
+  "You make me want to remember every little thing.",
+  "Just… everything about you, Arpita.",
 ];
 
 // ============ COUNTDOWN ============
@@ -39,10 +39,10 @@ function updateCountdown() {
 
   const note = document.getElementById("countdown-note");
   if (diff <= 0) {
-    note.textContent = "That day is here. 💖";
-    note.style.color = "var(--pink-dark)";
+    note.textContent = "Happy birthday, Arpita. 🎂";
+    note.style.color = "var(--maroon)";
   } else if (days > 0) {
-    note.textContent = "Counting down every second.";
+    note.textContent = "January 10 — counting down.";
   } else {
     note.textContent = "Almost there…";
   }
@@ -156,7 +156,6 @@ let audioStarted = false;
 musicBtn.addEventListener("click", () => {
   if (!audioStarted) {
     music.play().catch(() => {
-      // Autoplay blocked; user needs to tap again
       musicHint.textContent = "Tap again to play 🎵";
     });
     audioStarted = true;
@@ -196,7 +195,7 @@ function triggerConfetti() {
   resize();
   window.addEventListener("resize", resize);
 
-  const colors = ["#ff9aa2", "#ffdac1", "#ffe5ec", "#d65a7a", "#ffb7b2"];
+  const colors = ["#800020", "#ff9aa2", "#ffe5ec", "#1a1a1a", "#ffdac1"];
   const pieces = Array.from({ length: 50 }, () => ({
     x: Math.random() * width,
     y: Math.random() * height - height,
@@ -230,19 +229,19 @@ function triggerConfetti() {
   draw();
 }
 
-// ============ FLOATING HEARTS ============
-const heartsBg = document.getElementById("hearts-bg");
+// ============ FLOATING MOONS (for sona / sleep) ============
+const moonsBg = document.getElementById("hearts-bg");
 
-function spawnHeart() {
-  const heart = document.createElement("div");
-  heart.className = "heart";
-  heart.textContent = ["❤️", "💖", "💕", "💗", "💝"][Math.floor(Math.random() * 5)];
-  heart.style.left = Math.random() * 100 + "vw";
-  heart.style.fontSize = (1 + Math.random() * 2) + "rem";
-  heart.style.animationDuration = (3 + Math.random() * 3) + "s";
-  heart.style.animationDelay = Math.random() * 2 + "s";
-  heartsBg.appendChild(heart);
-  setTimeout(() => heart.remove(), 6000);
+function spawnMoon() {
+  const moon = document.createElement("div");
+  moon.className = "moon";
+  moon.textContent = ["🌙", "🌚", "🌜", "💤"][Math.floor(Math.random() * 4)];
+  moon.style.left = Math.random() * 100 + "vw";
+  moon.style.fontSize = (1 + Math.random() * 2) + "rem";
+  moon.style.animationDuration = (4 + Math.random() * 4) + "s";
+  moon.style.animationDelay = Math.random() * 3 + "s";
+  moonsBg.appendChild(moon);
+  setTimeout(() => moon.remove(), 7000);
 }
 
-setInterval(spawnHeart, 400);
+setInterval(spawnMoon, 500);
