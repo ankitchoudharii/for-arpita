@@ -49,10 +49,12 @@ const io = new IntersectionObserver((entries) => {
 inner.forEach(el => io.observe(el));
 
 // ── photo gallery ──
-// Add your photo filenames here once you extract them from the zip
 const PHOTOS = [
-  // "images/photo1.jpg",
-  // "images/photo2.jpg",
+  "images/IMG_20261225_235635_683.jpg",
+  "images/IMG_20261225_235635_684_2.jpg",
+  "images/IMG_20261225_235635_685_1.jpg",
+  "images/IMG_20261225_235636_017_3.jpg",
+  "images/IMG_20261226_000335_281.jpg",
 ];
 
 const gallery = document.getElementById("gallery");
