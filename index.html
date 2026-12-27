@@ -6,108 +6,88 @@
 <title>januu</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
 <audio id="bg-music" loop><source src="audio/bg.m4a" type="audio/mp4" /></audio>
-<button id="music-btn" class="music-btn" aria-label="Play Sharmeeli">♪ Sharmeeli</button>
+<button id="music-btn" class="music-btn" aria-label="Play Sharmeeli">♪</button>
 
-<div class="phone">
-  <div class="phone-bar">
-    <span class="dot"></span>
-    <span class="who">januu</span>
-    <span class="online">active now</span>
-  </div>
+<main>
 
-  <div class="chat" id="chat">
+  <!-- opening -->
+  <section class="page open" id="open">
+    <p class="small">20 December · 9:55 PM</p>
+    <h1>januu</h1>
+    <p class="lead">tumne follow back kiya tha.</p>
+    <div class="scroll-hint">scroll ↓</div>
+  </section>
 
-    <div class="day">20 December · 9:55 PM</div>
+  <!-- how it started -->
+  <section class="page paper">
+    <p class="hand">kaise shuru hua</p>
+    <p>main tumhein instagram pe follow karta tha.</p>
+    <p>tumne follow back kiya. bas itna hua.</p>
+    <p>main tab se yahin hoon.</p>
+  </section>
 
-    <div class="msg left">
-      <div class="bubble">hello</div>
-    </div>
-    <div class="msg right">
-      <div class="bubble">hi januu</div>
-    </div>
-    <div class="msg right">
-      <div class="bubble">tumne follow back kiya, thanks :)</div>
-    </div>
-    <div class="msg left">
-      <div class="bubble">hehe</div>
-    </div>
+  <!-- what she told me -->
+  <section class="page paper">
+    <p class="hand">jo tumne bataya tha</p>
+    <p>fav colour — <span class="mark">maroon</span>, blood jese. aur pink.</p>
+    <p>kapdo mein <span class="mark">black</span> mst lagta tumhein.</p>
+    <p>white nahi pasand — dull lagta hai.</p>
+    <p>bhot khaana pasand hai.</p>
+    <p>aur sabse zyada — <span class="mark">sona</span>.</p>
+    <p>main sab yaad rakhta hoon.</p>
+  </section>
 
-    <div class="day">kuch din baad</div>
+  <!-- nicknames -->
+  <section class="page paper">
+    <p class="hand">naam</p>
+    <p>main tumhein <span class="mark">januu</span> bulata hoon.</p>
+    <p>tum mujhe <span class="mark">cutu</span> bulati ho.</p>
+    <p>yehi dono naam kaafi hain.</p>
+  </section>
 
-    <div class="msg right">
-      <div class="bubble">tumhara fav colour kaunsa hai?</div>
-    </div>
-    <div class="msg left">
-      <div class="bubble">maroon mtlb blood jese colour<br>aur pink</div>
-    </div>
-    <div class="msg left">
-      <div class="bubble">par kapdo m mujhe black mst lgti<br>white pasand nahi, dull lgti</div>
-    </div>
-    <div class="msg right">
-      <div class="bubble">fav food?</div>
-    </div>
-    <div class="msg left">
-      <div class="bubble">non veg ji, par m bhot khati hu lol</div>
-    </div>
-    <div class="msg left">
-      <div class="bubble">aur sabse most — sona bhottt mst lgta mujhe 😴</div>
-    </div>
-    <div class="msg right">
-      <div class="bubble">sona. noted.</div>
-    </div>
-    <div class="msg left">
-      <div class="bubble">😴</div>
-    </div>
+  <!-- what i like -->
+  <section class="page paper">
+    <p class="hand">jo pasand hai</p>
+    <p>bas tumse baat karna. kuch special nahi, bas baat.</p>
+    <p>jab tum mere baare mein possessive hoti ho — cute lagta hai.</p>
+    <p>tum ho jaise ho. maroon, pink, black, sona. waise hi pasand ho.</p>
+  </section>
 
-    <div class="day">aaj</div>
+  <!-- boards -->
+  <section class="page paper">
+    <p class="hand">boards</p>
+    <p>8 feb se shuru honge.</p>
+    <p>90%+ ki pressure mtlb kuch nahi.</p>
+    <p>tu padhegi, tu kar legi.</p>
+    <p>stress ho toh deep breath lena.</p>
+    <p>main yahin hoon.</p>
+  </section>
 
-    <div class="msg right">
-      <div class="bubble">main tumhein januu bulaata hoon</div>
+  <!-- countdown -->
+  <section class="page paper" id="countdown-page">
+    <p class="hand">kitna time hua</p>
+    <div class="cd-row">
+      <div class="cd-box"><span id="cd-days">—</span><small>days</small></div>
+      <div class="cd-box"><span id="cd-hours">—</span><small>hrs</small></div>
+      <div class="cd-box"><span id="cd-mins">—</span><small>min</small></div>
     </div>
-    <div class="msg left">
-      <div class="bubble">theek hai cutu</div>
-    </div>
-    <div class="msg right">
-      <div class="bubble">mere liye sabse best hai bas tumse baat karna. kuch special nahi, bas baat.</div>
-    </div>
-    <div class="msg left">
-      <div class="bubble">🙈</div>
-    </div>
-    <div class="msg right">
-      <div class="bubble">mujhe pasand hai jab tum mere baare m possessive hoti ho. cute lagta hai.</div>
-    </div>
-    <div class="msg right">
-      <div class="bubble">aur haan — boards 8 feb se hai. 90%+ wali pressure mtlb kuch nahi. tu kar legi.</div>
-    </div>
-    <div class="msg left">
-      <div class="bubble">stress hota hai 😣</div>
-    </div>
-    <div class="msg right">
-      <div class="bubble">deep breath lo. padha hai toh pass ho jaogi. main yahin hoon.</div>
-    </div>
-    <div class="msg right">
-      <div class="bubble">tum ho jaise ho — maroon, pink, black, sona loving, bhot khaane wali. waise hi pasand ho.</div>
-    </div>
-    <div class="msg left">
-      <div class="bubble">❤️</div>
-    </div>
+    <p class="cd-label">boards 8 feb se</p>
+  </section>
 
-    <div class="type-in" id="type-in">
-      <span id="typing-text"></span><span class="caret"></span>
-    </div>
-  </div>
+  <!-- closing -->
+  <section class="page open" id="close">
+    <p class="hand">bas itna</p>
+    <p class="lead">tum ho jaise ho, waise hi pasand ho.</p>
+    <p class="sign">— cutu ❤️</p>
+  </section>
 
-  <div class="composer">
-    <input id="reply" type="text" placeholder="Message januu…" autocomplete="off" />
-    <button id="send">Send</button>
-  </div>
-</div>
+</main>
 
 <script src="app.js"></script>
 </body>
