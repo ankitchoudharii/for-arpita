@@ -1,53 +1,49 @@
-// ============ MUSIC ============
-const music = document.getElementById("bg-music");
-const musicBtn = document.getElementById("music-btn");
+// ── Sharmeeli ──
+const song = document.getElementById("song");
+const playBtn = document.getElementById("play");
 let playing = false;
 
-musicBtn.addEventListener("click", () => {
+playBtn.addEventListener("click", () => {
   if (!playing) {
-    music.play().catch(() => {});
-    musicBtn.textContent = "❚❚";
-    musicBtn.classList.add("playing");
+    song.play().catch(() => {});
+    playBtn.classList.add("on");
+    playBtn.querySelector(".play-icon").textContent = "❚❚";
     playing = true;
   } else {
-    music.pause();
-    musicBtn.textContent = "♪";
-    musicBtn.classList.remove("playing");
+    song.pause();
+    playBtn.classList.remove("on");
+    playBtn.querySelector(".play-icon").textContent = "▶";
     playing = false;
   }
 });
 
-// ============ COUNTDOWN (boards 8 feb) ============
+// ── countdown to 8 feb ──
 const TARGET = new Date("2027-02-08T00:00:00").getTime();
 
 function tick() {
   const diff = TARGET - Date.now();
-  if (diff <= 0) {
-    document.getElementById("cd-days").textContent = "0";
-    document.getElementById("cd-hours").textContent = "0";
-    document.getElementById("cd-mins").textContent = "0";
-    return;
-  }
-  document.getElementById("cd-days").textContent =
-    Math.floor(diff / 86400000);
-  document.getElementById("cd-hours").textContent =
-    Math.floor((diff % 86400000) / 3600000);
-  document.getElementById("cd-mins").textContent =
-    Math.floor((diff % 3600000) / 60000);
+  const d = document.getElementById("cd-days");
+  const h = document.getElementById("cd-hours");
+  const m = document.getElementById("cd-mins");
+  if (!d) return;
+  if (diff <= 0) { d.textContent = "0"; h.textContent = "0"; m.textContent = "0"; return; }
+  d.textContent = Math.floor(diff / 86400000);
+  h.textContent = Math.floor((diff % 86400000) / 3600000);
+  m.textContent = Math.floor((diff % 3600000) / 60000);
 }
 tick();
 setInterval(tick, 30000);
 
-// ============ FADE IN ON SCROLL ============
-const pages = document.querySelectorAll(".page");
+// ── scroll reveal ──
+const inner = document.querySelectorAll(".chapter-inner");
 
 const io = new IntersectionObserver((entries) => {
   entries.forEach(e => {
-    if (e.isIntersecting) e.target.classList.add("shown");
+    if (e.isIntersecting) {
+      e.target.classList.add("in");
+      io.unobserve(e.target);
+    }
   });
-}, { threshold: 0.18 });
+}, { threshold: 0.22 });
 
-pages.forEach(p => {
-  p.classList.add("reveal");
-  io.observe(p);
-});
+inner.forEach(el => io.observe(el));
